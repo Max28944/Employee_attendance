@@ -1,3 +1,4 @@
+import 'package:employee_attendance/screens/register_screen.dart';
 import 'package:flutter/material.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -79,11 +80,29 @@ class _LoginScreenState extends State<LoginScreen> {
                   height: 30,
                 ),
                 
-                const SizedBox(
-                  height: 20,
+                SizedBox(
+                  height: 60,
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () {},
+                    style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.redAccent,
+                        shape: RoundedRectangleBorder(
+                            borderRadius:
+                                BorderRadius.all(Radius.circular(20)))),
+                    child: const Text(
+                      "LOGIN",
+                      style: TextStyle(fontSize: 20),
+                    ),
+                  ),
                 ),
                 TextButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const RegisterScreen()));
+                    },
                     child: const Text("Are you a new Employee ? Register here"))
               ],
             ),
